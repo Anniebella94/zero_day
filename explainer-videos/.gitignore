@@ -1,0 +1,6 @@
+# Remotion Agent Skills installed with `npx skills add remotion-dev/skills`.
+# The real files live in .agents/skills/; every other agent folder (.claude, .roo,
+# .windsurf, skills/, data/, ...) only holds absolute-path symlinks to them, which
+# Git on Windows would otherwise expand into ~13,000 duplicate files.
+# Reinstall from skills-lock.json, which stays committed.
+/**/skills/remotion-*
