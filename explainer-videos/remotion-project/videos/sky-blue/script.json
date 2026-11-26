@@ -1,0 +1,36 @@
+{
+  "slug": "sky-blue",
+  "transitionFrames": 15,
+  "theme": {
+    "background": "#0B1020",
+    "backgroundAlt": "#111832",
+    "text": "#FFFFFF",
+    "muted": "#A9B1D6",
+    "accent": "#7C5CFF",
+    "pointColors": ["#7C5CFF", "#2EE6A8", "#FFB547"]
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "title": "Why does the sky look blue?",
+      "subtitle": "The answer takes 15 seconds.",
+      "durationInSeconds": 4
+    },
+    {
+      "type": "points",
+      "heading": "Here's what happens",
+      "points": [
+        "Sunlight contains every colour",
+        "Air scatters short blue waves the most",
+        "So blue light reaches your eyes from everywhere"
+      ],
+      "durationInSeconds": 8
+    },
+    {
+      "type": "cta",
+      "message": "Now you know.",
+      "buttonLabel": "Follow for more",
+      "durationInSeconds": 4
+    }
+  ]
+}

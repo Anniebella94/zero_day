@@ -1,31 +1,45 @@
 import {
+  AbsoluteFill,
   Easing,
-  Interactive,
   interpolate,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { FONT_FAMILY } from "../fonts";
+import { CONTENT_WIDTH, SAFE_PADDING, useFittedFontSize } from "../layout";
+import type { HookSceneData, Theme } from "../schema";
 
-const HookSceneInner = ({
-  title,
-  subtitle,
-}: {
-  readonly title: string;
-  readonly subtitle: string;
-}) => {
+export const HookScene: React.FC<{
+  readonly scene: HookSceneData;
+  readonly theme: Theme;
+}> = ({ scene, theme }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const titleSize = useFittedFontSize({
+    text: scene.title,
+    maxWidth: CONTENT_WIDTH,
+    maxLines: 3,
+    maxFontSize: 124,
+    minFontSize: 76,
+    fontWeight: "800",
+  });
 
   return (
-    <>
-      <Interactive.Div
-        name="Headline"
+    <AbsoluteFill
+      style={{
+        backgroundColor: theme.background,
+        justifyContent: "center",
+        alignItems: "center",
+        padding: SAFE_PADDING,
+      }}
+    >
+      <div
         style={{
-          fontFamily: "Inter, sans-serif",
-          fontSize: 124,
+          fontFamily: FONT_FAMILY,
+          fontSize: titleSize,
           fontWeight: 800,
           lineHeight: 1.05,
-          color: "#FFFFFF",
+          color: theme.text,
           textAlign: "center",
           opacity: interpolate(frame, [0, 0.5 * fps], [0, 1], {
             extrapolateLeft: "clamp",
@@ -39,41 +53,37 @@ const HookSceneInner = ({
           }),
         }}
       >
-        {title}
-      </Interactive.Div>
-      <Interactive.Div
-        name="Subtitle"
-        style={{
-          marginTop: 48,
-          fontFamily: "Inter, sans-serif",
-          fontSize: 52,
-          fontWeight: 500,
-          lineHeight: 1.3,
-          color: "#A9B1D6",
-          textAlign: "center",
-          opacity: interpolate(frame, [0.5 * fps, 1 * fps], [0, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          }),
-          translate: interpolate(frame, [0.5 * fps, 1.1 * fps], ["0px 40px", "0px 0px"], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: Easing.spring({ damping: 200 }),
-          }),
-        }}
-      >
-        {subtitle}
-      </Interactive.Div>
-    </>
+        {scene.title}
+      </div>
+      {scene.subtitle ? (
+        <div
+          style={{
+            marginTop: 48,
+            fontFamily: FONT_FAMILY,
+            fontSize: 52,
+            fontWeight: 500,
+            lineHeight: 1.3,
+            color: theme.muted,
+            textAlign: "center",
+            opacity: interpolate(frame, [0.5 * fps, 1 * fps], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }),
+            translate: interpolate(
+              frame,
+              [0.5 * fps, 1.1 * fps],
+              ["0px 40px", "0px 0px"],
+              {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+                easing: Easing.spring({ damping: 200 }),
+              },
+            ),
+          }}
+        >
+          {scene.subtitle}
+        </div>
+      ) : null}
+    </AbsoluteFill>
   );
 };
-
-export const HookScene = Interactive.create({
-  Component: HookSceneInner,
-  layout: "absolute-fill",
-  schema: {
-    ...Interactive.backgroundSchema,
-    title: { type: "string", default: "", description: "Headline" },
-    subtitle: { type: "string", default: "", description: "Subtitle" },
-  },
-});

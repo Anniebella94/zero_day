@@ -1,54 +1,40 @@
-# Remotion video
+# Explainer videos
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Vertical (1080×1920, 30 fps) explainer videos rendered with Remotion from a JSON script.
 
-Welcome to your Remotion project!
+## Make a video
+
+1. Copy `videos/sky-blue/` to `videos/<slug>/` and edit `script.json`.
+2. Preview: `npm run dev` (Studio shows the sample script; paste yours into the props panel to preview it).
+3. Render: `npm run render -- --props=videos/<slug>/script.json` → `out/<slug>.mp4`.
+
+The video length is calculated from the scenes: the sum of every `durationInSeconds`
+minus one `transitionFrames` overlap per transition. Invalid scripts stop before rendering
+with a list of the fields to fix.
+
+## script.json
+
+| Field | Description |
+|---|---|
+| `slug` | Output file name; lowercase letters, numbers and hyphens |
+| `transitionFrames` | Length of each scene transition (0–60 frames) |
+| `theme` | `background`, `backgroundAlt` (points scenes), `text`, `muted`, `accent`, `pointColors` |
+| `scenes` | Any number of scenes, in order |
+
+Scene types:
+
+- `hook`: `title`, optional `subtitle`
+- `points`: `heading`, `points` (1–6 strings, revealed evenly across the scene)
+- `cta`: `message`, `buttonLabel`
+
+Every scene has `durationInSeconds`. Headlines and points shrink to fit their line limits;
+a console warning names any text that is still too long at the minimum size.
 
 ## Commands
 
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
-```
-
-**Start Preview**
-
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+| Command | What it does |
+|---|---|
+| `npm run dev` | Open Remotion Studio |
+| `npm run render -- --props=<script>` | Render an MP4 to `out/` |
+| `npm run still -- --props=<script>` | Render frame 60 as a PNG |
+| `npm run lint` | ESLint and TypeScript checks |

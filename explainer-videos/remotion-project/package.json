@@ -12,6 +12,7 @@
     "@remotion/captions": "4.0.547",
     "@remotion/cli": "4.0.547",
     "@remotion/google-fonts": "4.0.547",
+    "@remotion/layout-utils": "4.0.547",
     "@remotion/media": "4.0.547",
     "@remotion/transitions": "4.0.547",
     "@remotion/zod-types": "4.0.547",
@@ -31,8 +32,8 @@
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
-    "render": "remotion render Explainer out/explainer.mp4 --codec=h264",
-    "still": "remotion still Explainer out/thumbnail.png --frame=60",
+    "render": "remotion render Explainer",
+    "still": "remotion still Explainer --frame=60",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
   },
